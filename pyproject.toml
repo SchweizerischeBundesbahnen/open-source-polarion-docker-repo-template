@@ -36,7 +36,7 @@ test = [
     "pytest-asyncio==1.5.0",
     "pytest-cov==7.1.0",
     "pytest-timeout==2.4.0",
-    "httpx==0.28.1",
+    "httpx==0.29.0",
     "coverage==7.17.5",
 ]
 
