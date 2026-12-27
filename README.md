@@ -149,6 +149,8 @@ Then run the vulnerability scan on your image:
 grype <<docker-container-name>>:0.0.0
 ```
 
+The workflow `.github/workflows/vulnerability-scan.yml` runs grype every day, on pull requests that change the `Dockerfile`, and on demand. It fails on a high or critical finding that has a fix, and uploads these findings to the Security tab and the pull request. Run grype locally to see the others. A scheduled run that fails opens an issue with the `security` label, or comments on the open one.
+
 #### tox
 
 Tox automates testing in different Python environments, ensuring that the application works correctly across various Python versions and configurations. It helps maintain compatibility and provides a standardized way to run test suites, formatting checks, and other quality assurance processes.
