@@ -15,6 +15,9 @@ COPY --from=uv-source /uv /usr/local/bin/uv
 COPY .tool-versions pyproject.toml uv.lock ${WORKING_DIR}/
 COPY ./app/ ${WORKING_DIR}/app/
 
+# The base image is rebuilt less often than Alpine ships fixes
+RUN apk upgrade --no-cache
+
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-dev
 
