@@ -27,3 +27,8 @@ commandTests:
     command: python
     args: [-c, 'import os; print(os.getuid(), os.getgid())']
     expectedOutput: [1000 1000]
+  # Without them every https request of the service fails
+  - name: Python finds the CA certificates of the image
+    command: python
+    args: [-c, 'import ssl; print(len(ssl.create_default_context().get_ca_certs()) > 50)']
+    expectedOutput: ['True']
