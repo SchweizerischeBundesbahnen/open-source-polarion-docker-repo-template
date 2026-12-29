@@ -47,6 +47,10 @@ The service will be accessible on port <<port>>.
 
 > **Important**: The `--init` flag enables Docker's built-in init process which handles signal forwarding and zombie process reaping. This is required for proper operation of the service.
 
+### Healthcheck
+
+The image checks its own health with the static binary of [intechcore/container-healthcheck](https://github.com/intechcore/container-healthcheck), as it has no curl. It asks `/health` on the port in `PORT` (default: 9080), so the service has to listen on `PORT` and answer there with 200. For another path, add `--path` to the `HEALTHCHECK` of the `Dockerfile`.
+
 ### Logging Configuration
 
 The service includes a robust logging system with the following features:

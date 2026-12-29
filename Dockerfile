@@ -1,4 +1,5 @@
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv-source
+FROM ghcr.io/intechcore/container-healthcheck:0.1.6@sha256:102b99c45ae846f37aa11f1926c8c2c8591345c214558c82c1c4322dd27ff8f3 AS healthcheck
 
 # ---------------------------------------------------------------- rootfs stage
 # UBI micro has no package manager. dnf of the full UBI image upgrades it and adds what the service needs:
@@ -24,13 +25,13 @@ COPY --from=uv-source /uv /usr/local/bin/uv
 WORKDIR /app
 COPY .tool-versions pyproject.toml uv.lock ./
 # Python version from .tool-versions. pip comes with it, and nothing in the image uses it.
+# --compile-bytecode: the service user cannot write to Python and the venv, so nothing could cache the bytecode later.
 ENV UV_PYTHON_INSTALL_DIR=/opt/python
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN PYTHON_VERSION=$(awk '/^python / {print $2}' .tool-versions) && \
-    uv python install --no-cache "${PYTHON_VERSION}" && \
+    uv python install --no-cache --compile-bytecode "${PYTHON_VERSION}" && \
     rm -rf /opt/python/*/lib/python3.*/site-packages/pip* /opt/python/*/lib/python3.*/ensurepip/_bundled /opt/python/*/bin/pip*
 # The stage has no compiler: a C extension without a wheel for this Python fails the build.
-# --compile-bytecode: the service user cannot write to the venv, so Python could not cache the bytecode later.
 RUN uv sync --locked --no-dev --no-cache --compile-bytecode
 
 # --------------------------------------------------------------- runtime stage
@@ -47,10 +48,19 @@ WORKDIR /app
 COPY --from=python /opt/python /opt/python
 COPY --from=python /app/.venv /app/.venv
 COPY ./app/ /app/app/
+COPY --from=healthcheck /container-healthcheck /usr/local/bin/container-healthcheck
 
 ENV PATH="/app/.venv/bin:${PATH}"
+# The app and the healthcheck read it
+ENV PORT=9080
 
 # uid and gid of appuser
 USER 1000:1000
+
+EXPOSE ${PORT}
+
+# Asks /health on PORT, over HTTPS where TLS_CERT_FILE is set. Add "--path", "/version" to ask another path.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD ["container-healthcheck"]
 
 ENTRYPOINT [ "python", "-m", "app.app" ]
