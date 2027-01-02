@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.1.0](https://github.com/SchweizerischeBundesbahnen/open-source-polarion-docker-repo-template/compare/v1.0.0...v1.1.0) (2027-01-02)
+
+
+### Features
+
+* add the shared healthcheck binary ([#191](https://github.com/SchweizerischeBundesbahnen/open-source-polarion-docker-repo-template/issues/191)) ([7ef2f52](https://github.com/SchweizerischeBundesbahnen/open-source-polarion-docker-repo-template/commit/7ef2f52734478410d4b7a497ba07675bf48f5202))
+* move the image to UBI 10 micro ([#182](https://github.com/SchweizerischeBundesbahnen/open-source-polarion-docker-repo-template/issues/182)) ([5961230](https://github.com/SchweizerischeBundesbahnen/open-source-polarion-docker-repo-template/commit/5961230f4e799796cd911e0713f7c6eaf39feb1b))
+
+
+### Bug Fixes
+
+* **deps:** update dependency coverage to v7.18.1 ([cc0bc32](https://github.com/SchweizerischeBundesbahnen/open-source-polarion-docker-repo-template/commit/cc0bc32315d2c37d94d18c3fe75c5aba80e9a19f))
+* **deps:** update dependency fastapi to v0.169.1 ([98032a3](https://github.com/SchweizerischeBundesbahnen/open-source-polarion-docker-repo-template/commit/98032a3a3b72d9e10d25ef288890a84de68a7668))
+* **deps:** update dependency fastapi to v0.170.1 ([e1d1d66](https://github.com/SchweizerischeBundesbahnen/open-source-polarion-docker-repo-template/commit/e1d1d6678ed085115186405b3976cc5ee2b741b7))
+* **deps:** update dependency fastapi to v0.170.3 ([6c29e0d](https://github.com/SchweizerischeBundesbahnen/open-source-polarion-docker-repo-template/commit/6c29e0dd3ff52566b7661b1b68515e6fe980177a))
+* **deps:** update dependency fastapi to v0.170.4 ([57b6a23](https://github.com/SchweizerischeBundesbahnen/open-source-polarion-docker-repo-template/commit/57b6a23558497567ac6bc3169540161f223e594f))
+
 ## 1.0.0 (2026-12-29)
 
 
